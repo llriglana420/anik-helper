@@ -4,6 +4,8 @@ sripts_t2/*.jsx
 # Node build
 node_modules/
 dist/
+tools/zxp/
+build/secrets/
 
 # Python
 server/venv/

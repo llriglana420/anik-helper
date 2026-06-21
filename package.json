@@ -1,12 +1,14 @@
 {
   "name": "com.helper.anikmua",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Anik Helper CEP extension build tools",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-release.mjs",
-    "build:local": "node scripts/build-release.mjs --skip-obfuscate"
+    "setup:zxp": "node scripts/setup-zxp-tool.mjs",
+    "build": "node scripts/build-release.mjs && node scripts/create-zxp.mjs",
+    "build:local": "node scripts/build-release.mjs --skip-obfuscate && node scripts/create-zxp.mjs",
+    "build:zip": "node scripts/build-release.mjs"
   },
   "devDependencies": {
     "archiver": "^7.0.1",
