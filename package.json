@@ -1,7 +1,7 @@
 {
   "name": "com.helper.anikmua",
   "private": true,
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Anik Helper CEP extension build tools",
   "type": "module",
   "scripts": {
