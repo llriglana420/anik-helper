@@ -1,0 +1,9 @@
+# Copy to hf_token.local and paste your HuggingFace token (one line, no quotes)
+#
+# 1) Accept license: https://huggingface.co/briaai/RMBG-2.0
+# 2) Create token: https://huggingface.co/settings/tokens
+#    - Classic token: role "Read" is enough
+#    - Fine-grained token: enable "Access public gated repositories"
+# 3) Verify: venv\Scripts\python.exe verify_rmbg.py
+#
+hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

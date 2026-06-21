@@ -1,0 +1,20 @@
+{
+  "compact": true,
+  "controlFlowFlattening": false,
+  "deadCodeInjection": false,
+  "debugProtection": false,
+  "disableConsoleOutput": false,
+  "identifierNamesGenerator": "hexadecimal",
+  "log": false,
+  "numbersToExpressions": false,
+  "renameGlobals": false,
+  "selfDefending": false,
+  "simplify": true,
+  "splitStrings": false,
+  "stringArray": true,
+  "stringArrayCallsTransform": false,
+  "stringArrayEncoding": ["base64"],
+  "stringArrayThreshold": 0.75,
+  "transformObjectKeys": false,
+  "unicodeEscapeSequence": false
+}

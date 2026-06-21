@@ -1,0 +1,16 @@
+{
+  "name": "com.helper.anikmua",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Anik Helper CEP extension build tools",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-release.mjs",
+    "build:local": "node scripts/build-release.mjs --skip-obfuscate"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "fast-glob": "^3.3.3",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}

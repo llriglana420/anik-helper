@@ -1,0 +1,44 @@
+# ExtendScript sources (keep only compiled .jsxbin in repo)
+sripts_t2/*.jsx
+
+# Node build
+node_modules/
+dist/
+
+# Python
+server/venv/
+server/**/__pycache__/
+server/**/*.pyc
+server/.pytest_cache/
+
+# Secrets & local config
+server/hf_token.local
+.env
+.env.*
+
+# Runtime / temp
+temp/
+*.log
+**/*.log
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Large downloaded models (install via setup scripts)
+server/models/
+server/checkpoints/
+server/rife_models/
+server/lama_models/
+server/realesrgan_models/
+server/span_models/
+server/gfpgan/
+server/_tmp/
+server/Practical-RIFE/
+server/Real-ESRGAN/
+*.pth
+*.pt
+*.pkl

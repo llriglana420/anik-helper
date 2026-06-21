@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anik Helper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" class="loader">
+    <video
+      id="loaderVideo"
+      class="loader__video"
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+    <img id="loaderFallback" class="loader__fallback" src="../media/logo.svg" alt="" hidden>
+  </div>
+
+  <div id="app" class="app app--hidden">
+    <!-- Главное меню -->
+    <section id="screen-home" class="screen screen--active screen--home">
+      <nav class="menu menu--home">
+        <button type="button" class="menu-item" data-screen="tirazhi">
+          <img src="../media/icon-tirazhi.svg" alt="" width="32" height="32">
+          <span>Тиражи</span>
+        </button>
+        <button type="button" class="menu-item" data-screen="neural">
+          <img src="../media/icon-neural.svg" alt="" width="32" height="32">
+          <span>Нейросети</span>
+        </button>
+        <button type="button" class="menu-item" data-screen="assets">
+          <img src="../media/icon-assets.svg" alt="" width="32" height="32">
+          <span>Ассеты</span>
+        </button>
+      </nav>
+
+      <footer class="home-footer">
+        <p id="updateStatus" class="home-footer__status" aria-live="polite"></p>
+        <div class="home-footer__row">
+          <span id="appVersion" class="home-footer__version">v0.01</span>
+          <button id="btnUpdate" type="button" class="home-footer__btn">Обновить</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Меню: Тиражи -->
+    <section id="screen-tirazhi" class="screen">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="home" aria-label="Назад">←</button>
+        <h2 class="screen-title">Тиражи</h2>
+      </header>
+      <nav class="menu menu--sub">
+        <button type="button" class="menu-item menu-item--sub" data-action="ozon">
+          <img src="../media/OZON_logo.svg" alt="" width="32" height="32">
+          <span>OZON</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-screen="t2">
+          <img src="../media/T2_logo.svg" alt="" width="32" height="32">
+          <span>T2</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Меню: T2 — скрипты -->
+    <section id="screen-t2" class="screen">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="tirazhi" aria-label="Назад">←</button>
+        <h2 class="screen-title">T2</h2>
+      </header>
+      <nav id="t2ScriptsMenu" class="menu menu--grid">
+        <p class="menu-status">Загрузка скриптов…</p>
+      </nav>
+    </section>
+
+    <!-- MNP TSL — панель в CEP -->
+    <section id="screen-mnp-t2" class="screen screen--scroll">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="t2" aria-label="Назад">←</button>
+        <h2 class="screen-title">MNP TSL</h2>
+      </header>
+
+      <div class="mnp-panel">
+        <p id="mnpFlight" class="mnp-flight">…</p>
+
+        <div class="mnp-row">
+          <label class="mnp-label">Duration</label>
+          <select id="mnpDuration" class="mnp-select">
+            <option value="0">5</option>
+            <option value="1">6</option>
+            <option value="2">7</option>
+            <option value="3">10</option>
+            <option value="4">15</option>
+          </select>
+          <label class="mnp-label">FPS</label>
+          <select id="mnpFps" class="mnp-select">
+            <option value="0">24</option>
+            <option value="1" selected>25</option>
+            <option value="2">30</option>
+          </select>
+          <button id="mnpApply" type="button" class="mnp-btn">Apply</button>
+        </div>
+
+        <div class="mnp-divider"></div>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button type="button" class="mnp-btn" data-mnp-action="extract">Extract</button>
+          <button type="button" class="mnp-btn" data-mnp-action="rename">Rename</button>
+          <button type="button" class="mnp-btn" data-mnp-action="precomp">Precomp</button>
+        </div>
+
+        <div class="mnp-magic">
+          <button type="button" class="mnp-magic-btn" data-mnp-action="magicHorizontal" title="Horizontal">
+            <img src="../sripts_t2/files/01.png" alt="1">
+          </button>
+          <button type="button" class="mnp-magic-btn" data-mnp-action="magicVertical" title="Vertical">
+            <img src="../sripts_t2/files/02.png" alt="2">
+          </button>
+          <button type="button" class="mnp-magic-btn" data-mnp-action="magicUzkiy" title="Uzkiy">
+            <img src="../sripts_t2/files/03.png" alt="3">
+          </button>
+          <button type="button" class="mnp-magic-btn" data-mnp-action="magicSquare" title="Square">
+            <img src="../sripts_t2/files/04.png" alt="4">
+          </button>
+          <button type="button" class="mnp-magic-btn" data-mnp-action="magicShirik" title="Shirik">
+            <img src="../sripts_t2/files/05.png" alt="5">
+          </button>
+        </div>
+
+        <div class="mnp-divider"></div>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button type="button" class="mnp-btn" data-mnp-action="easing">EASING 30/90</button>
+          <button type="button" class="mnp-btn" data-mnp-action="getOriginals">Get Originals</button>
+          <button type="button" class="mnp-btn" data-mnp-action="render">Render</button>
+        </div>
+
+        <div class="mnp-row">
+          <input id="mnpSize" class="mnp-input" type="text" value="24" size="3">
+          <select id="mnpUnit" class="mnp-select mnp-select--narrow">
+            <option value="0">px</option>
+            <option value="1">%</option>
+          </select>
+          <button id="mnpCreate" type="button" class="mnp-btn">Create</button>
+          <button type="button" class="mnp-btn" data-mnp-action="convertToText">Convert to text</button>
+        </div>
+
+        <div class="mnp-divider"></div>
+
+        <p class="mnp-errors-label">Ошибки:</p>
+        <pre id="mnpErrors" class="mnp-errors">Вывод ошибок</pre>
+        <div class="mnp-row mnp-row--wrap">
+          <button id="mnpShowErrors" type="button" class="mnp-btn mnp-btn--small">Посмотреть полностью</button>
+          <button id="mnpClearErrors" type="button" class="mnp-btn mnp-btn--small">Очистить</button>
+          <button id="mnpLayerList" type="button" class="mnp-btn mnp-btn--small">Список слоёв</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Меню: Ассеты -->
+    <section id="screen-assets" class="screen">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="home" aria-label="Назад">←</button>
+        <h2 class="screen-title">Ассеты</h2>
+      </header>
+      <nav class="menu menu--sub">
+        <button type="button" class="menu-item menu-item--sub" data-asset-brand="vtb">
+          <span>ВТБ</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-asset-brand="ozon">
+          <img src="../media/OZON_logo.svg" alt="" width="32" height="32">
+          <span>OZON</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-asset-brand="tele2">
+          <img src="../media/T2_logo.svg" alt="" width="32" height="32">
+          <span>Tele2</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Ассеты: OZON — категории -->
+    <section id="screen-assets-ozon" class="screen">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="assets" aria-label="Назад">←</button>
+        <h2 id="assetsBrandTitle" class="screen-title">OZON</h2>
+      </header>
+      <nav id="assetsCategoriesMenu" class="menu menu--sub"></nav>
+    </section>
+
+    <!-- Ассеты: список файлов -->
+    <section id="screen-assets-files" class="screen screen--scroll">
+      <header class="screen-header">
+        <button id="assetsFilesBack" type="button" class="back-btn" data-screen="assets-ozon" aria-label="Назад">←</button>
+        <h2 id="assetsFilesTitle" class="screen-title">Файлы</h2>
+      </header>
+      <div id="assetsFilesList" class="assets-files-list"></div>
+    </section>
+
+    <!-- Меню: Нейросети -->
+    <section id="screen-neural" class="screen">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="home" aria-label="Назад">←</button>
+        <h2 class="screen-title">Нейросети</h2>
+      </header>
+      <nav class="menu menu--sub">
+        <button type="button" class="menu-item menu-item--sub" data-screen="neural-biref">
+          <img src="../media/icon-neural.svg" alt="" width="32" height="32">
+          <span>Biref</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-screen="neural-rmbg">
+          <img src="../media/icon-neural.svg" alt="" width="32" height="32">
+          <span>RMBG-2.0</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-screen="neural-rife">
+          <img src="../media/icon-neural.svg" alt="" width="32" height="32">
+          <span>RIFE</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-screen="neural-realesrgan">
+          <img src="../media/icon-neural.svg" alt="" width="32" height="32">
+          <span>Real-ESRGAN</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-screen="neural-span">
+          <img src="../media/icon-neural.svg" alt="" width="32" height="32">
+          <span>SPAN</span>
+        </button>
+        <button type="button" class="menu-item menu-item--sub" data-screen="neural-lama">
+          <img src="../media/icon-neural.svg" alt="" width="32" height="32">
+          <span>LaMa</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- BiRefNet: удаление фона -->
+    <section id="screen-neural-biref" class="screen screen--scroll">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="neural" aria-label="Назад">←</button>
+        <h2 class="screen-title">BiRefNet</h2>
+      </header>
+
+      <div class="mnp-panel biref-panel">
+        <p id="birefServerStatus" class="biref-status">Проверка сервера…</p>
+
+        <p class="biref-hint">
+          Сохраните проект (.aep). Результаты сохраняются в папку <code>biref</code> рядом с проектом.
+          Выберите слой с изображением и нажмите «Удалить фон». Сервер запускается автоматически.
+        </p>
+
+        <div class="biref-settings">
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="birefModel">Модель</label>
+            <select id="birefModel" class="mnp-select biref-select">
+              <option value="general" selected>General — универсальная</option>
+              <option value="matting">Matting — волосы, полупрозрачность</option>
+              <option value="portrait">Portrait — люди</option>
+              <option value="dynamic">Dynamic — любое разрешение</option>
+            </select>
+          </div>
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="birefResolution">Разрешение</label>
+            <select id="birefResolution" class="mnp-select biref-select">
+              <option value="1024" selected>1024 — быстро</option>
+              <option value="2048">2048 — точнее</option>
+              <option value="2304">2304 — максимум</option>
+            </select>
+          </div>
+          <label class="biref-check">
+            <input id="birefRefine" type="checkbox" checked>
+            Refine foreground — улучшение краёв
+          </label>
+        </div>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button id="birefRemoveBg" type="button" class="mnp-btn biref-btn">Удалить фон</button>
+          <button id="birefInstall" type="button" class="mnp-btn mnp-btn--small" hidden>Установить</button>
+          <button id="birefCheckServer" type="button" class="mnp-btn mnp-btn--small">Проверить сервер</button>
+        </div>
+
+        <div id="birefProgressBox" class="biref-progress-box" hidden>
+          <div class="biref-progress-meta">
+            <span id="birefProgressStep" class="biref-progress-step">Шаг 1 из 3</span>
+            <span id="birefProgressPct" class="biref-progress-pct">0%</span>
+          </div>
+          <div class="biref-progress-track" aria-hidden="true">
+            <div id="birefProgressFill" class="biref-progress-fill"></div>
+          </div>
+          <p id="birefProgress" class="biref-progress-text" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RMBG-2.0: удаление фона -->
+    <section id="screen-neural-rmbg" class="screen screen--scroll">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="neural" aria-label="Назад">←</button>
+        <h2 class="screen-title">RMBG-2.0</h2>
+      </header>
+
+      <div class="mnp-panel biref-panel">
+        <p id="rmbgServerStatus" class="biref-status">Проверка сервера…</p>
+
+        <p class="biref-hint">
+          Сохраните проект (.aep). Результаты — в папку <code>rmbg</code> рядом с проектом, в AE — в папку <code>RMBG</code>.
+          Модель <a href="https://huggingface.co/briaai/RMBG-2.0" target="_blank" rel="noopener">briaai/RMBG-2.0</a> (non-commercial).
+          Первый запуск: примите <a href="https://huggingface.co/briaai/RMBG-2.0" target="_blank" rel="noopener">лицензию</a> на HuggingFace. Токен (Read + «Access public gated repositories») — в <code>server/hf_token.local</code>. Проверка: <code>server\verify_rmbg.py</code>.
+        </p>
+
+        <div class="biref-settings">
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="rmbgResolution">Разрешение</label>
+            <select id="rmbgResolution" class="mnp-select biref-select">
+              <option value="1024" selected>1024 — быстро</option>
+              <option value="2048">2048 — точнее</option>
+              <option value="2304">2304 — максимум</option>
+            </select>
+          </div>
+          <label class="biref-check">
+            <input id="rmbgRefine" type="checkbox" checked>
+            Refine foreground — улучшение краёв
+          </label>
+        </div>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button id="rmbgRemoveBg" type="button" class="mnp-btn biref-btn">Удалить фон</button>
+          <button id="rmbgInstall" type="button" class="mnp-btn mnp-btn--small" hidden>Установить</button>
+          <button id="rmbgCheckServer" type="button" class="mnp-btn mnp-btn--small">Проверить сервер</button>
+        </div>
+
+        <div id="rmbgProgressBox" class="biref-progress-box" hidden>
+          <div class="biref-progress-meta">
+            <span id="rmbgProgressStep" class="biref-progress-step">Шаг 1 из 3</span>
+            <span id="rmbgProgressPct" class="biref-progress-pct">0%</span>
+          </div>
+          <div class="biref-progress-track" aria-hidden="true">
+            <div id="rmbgProgressFill" class="biref-progress-fill"></div>
+          </div>
+          <p id="rmbgProgress" class="biref-progress-text" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIFE: интерполяция кадров -->
+    <section id="screen-neural-rife" class="screen screen--scroll">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="neural" aria-label="Назад">←</button>
+        <h2 class="screen-title">RIFE</h2>
+      </header>
+
+      <div class="mnp-panel biref-panel">
+        <p id="rifeServerStatus" class="biref-status">Проверка сервера…</p>
+
+        <p class="biref-hint">
+          Сохраните проект (.aep). Выберите слой, задайте <strong>Work Area</strong> (рабочую область) и нажмите «Интерполировать».
+          Экспортируются кадры слоя в пересечении Work Area и in/out слоя (через Render Queue). Длинные клипы обрабатываются дольше.
+          Результат — новая comp <code>*_rife_v425</code> / <code>*_rife_v49</code> и слой в текущей композиции. Папка на диске: <code>rife</code>, в проекте AE: <code>RIFE</code>.
+        </p>
+
+        <div class="biref-settings">
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="rifeModel">Модель</label>
+            <select id="rifeModel" class="mnp-select biref-select">
+              <option value="v4.25" selected>v4.25 — рекомендуемая</option>
+              <option value="v4.9">v4.9 — точнее</option>
+            </select>
+          </div>
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="rifeMode">Режим</label>
+            <select id="rifeMode" class="mnp-select biref-select">
+              <option value="2x" selected>2× FPS</option>
+              <option value="4x">4× FPS</option>
+              <option value="target_fps">До целевого FPS</option>
+            </select>
+          </div>
+          <div class="mnp-row mnp-row--wrap" id="rifeTargetRow" hidden>
+            <label class="mnp-label" for="rifeTargetFps">Целевой FPS</label>
+            <select id="rifeTargetFps" class="mnp-select biref-select">
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="60" selected>60</option>
+              <option value="120">120</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button id="rifeRunBtn" type="button" class="mnp-btn biref-btn">Интерполировать</button>
+          <button id="rifeInstall" type="button" class="mnp-btn mnp-btn--small" hidden>Установить</button>
+          <button id="rifeCheckServer" type="button" class="mnp-btn mnp-btn--small">Проверить сервер</button>
+        </div>
+
+        <div id="rifeProgressBox" class="biref-progress-box" hidden>
+          <div class="biref-progress-meta">
+            <span id="rifeProgressStep" class="biref-progress-step">Шаг 1 из 3</span>
+            <span id="rifeProgressPct" class="biref-progress-pct">0%</span>
+          </div>
+          <div class="biref-progress-track" aria-hidden="true">
+            <div id="rifeProgressFill" class="biref-progress-fill"></div>
+          </div>
+          <p id="rifeProgress" class="biref-progress-text" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-ESRGAN: апскейл -->
+    <section id="screen-neural-realesrgan" class="screen screen--scroll">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="neural" aria-label="Назад">←</button>
+        <h2 class="screen-title">Real-ESRGAN</h2>
+      </header>
+
+      <div class="mnp-panel biref-panel">
+        <p id="realesrganServerStatus" class="biref-status">Проверка сервера…</p>
+
+        <p class="biref-hint">
+          Сохраните проект (.aep). Выберите слой с изображением и нажмите «Апскейл».
+          Результаты — в папку <code>realesrgan</code> рядом с проектом, в AE — в папку <code>RealESRGAN</code>.
+          Большие кадры требуют больше VRAM — при ошибке памяти включите tile 256 или 512.
+        </p>
+
+        <div class="biref-settings">
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="realesrganModel">Модель</label>
+            <select id="realesrganModel" class="mnp-select biref-select">
+              <option value="RealESRGAN_x4plus" selected>General x4 — фото, универсальная</option>
+              <option value="RealESRGAN_x4plus_anime_6B">Anime x4 — иллюстрации, аниме</option>
+              <option value="RealESRGAN_x2plus">General x2 — быстрее, меньше VRAM</option>
+              <option value="realesr-general-x4v3">General x4 fast — лёгкая модель</option>
+              <option value="realesr-animevideov3">Anime video x4 — кадры анимации</option>
+            </select>
+          </div>
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="realesrganScale">Масштаб</label>
+            <select id="realesrganScale" class="mnp-select biref-select">
+              <option value="2">2×</option>
+              <option value="3">3×</option>
+              <option value="4" selected>4×</option>
+            </select>
+          </div>
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="realesrganTile">Tile (VRAM)</label>
+            <select id="realesrganTile" class="mnp-select biref-select">
+              <option value="0" selected>0 — без разбиения</option>
+              <option value="256">256</option>
+              <option value="512">512</option>
+            </select>
+          </div>
+          <div class="mnp-row mnp-row--wrap" id="realesrganDenoiseRow" hidden>
+            <label class="mnp-label" for="realesrganDenoise">Denoise (x4v3)</label>
+            <select id="realesrganDenoise" class="mnp-select biref-select">
+              <option value="0">0 — меньше сглаживания</option>
+              <option value="0.5" selected>0.5 — баланс</option>
+              <option value="1">1 — сильнее</option>
+            </select>
+          </div>
+          <label class="biref-check">
+            <input id="realesrganFaceEnhance" type="checkbox">
+            Face enhance (GFPGAN) — улучшение лиц
+          </label>
+        </div>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button id="realesrganRunBtn" type="button" class="mnp-btn biref-btn">Апскейл</button>
+          <button id="realesrganInstall" type="button" class="mnp-btn mnp-btn--small" hidden>Установить</button>
+          <button id="realesrganCheckServer" type="button" class="mnp-btn mnp-btn--small">Проверить сервер</button>
+        </div>
+
+        <div id="realesrganProgressBox" class="biref-progress-box" hidden>
+          <div class="biref-progress-meta">
+            <span id="realesrganProgressStep" class="biref-progress-step">Шаг 1 из 3</span>
+            <span id="realesrganProgressPct" class="biref-progress-pct">0%</span>
+          </div>
+          <div class="biref-progress-track" aria-hidden="true">
+            <div id="realesrganProgressFill" class="biref-progress-fill"></div>
+          </div>
+          <p id="realesrganProgress" class="biref-progress-text" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPAN: быстрый апскейл -->
+    <section id="screen-neural-span" class="screen screen--scroll">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="neural" aria-label="Назад">←</button>
+        <h2 class="screen-title">SPAN</h2>
+      </header>
+
+      <div class="mnp-panel biref-panel">
+        <p id="spanServerStatus" class="biref-status">Проверка сервера…</p>
+
+        <p class="biref-hint">
+          Сохраните проект (.aep). Выберите слой с изображением и нажмите «Апскейл».
+          <a href="https://github.com/hongyuanyu/SPAN" target="_blank" rel="noopener">SPAN</a> — быстрый апскейлер (NTIRE ESR 2024).
+          Результаты — в папку <code>span</code> рядом с проектом, в AE — в папку <code>SPAN</code>.
+          Модель x2 быстрее; x4 ch48 — рекомендуемая. При нехватке VRAM включите tile.
+        </p>
+
+        <div class="biref-settings">
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="spanModel">Модель</label>
+            <select id="spanModel" class="mnp-select biref-select">
+              <option value="spanx4_ch48" selected>SPAN x4 ch48 — рекомендуемая</option>
+              <option value="spanx4_ch52">SPAN x4 ch52</option>
+              <option value="spanx2_ch48">SPAN x2 ch48 — быстрее</option>
+              <option value="spanx2_ch52">SPAN x2 ch52</option>
+            </select>
+          </div>
+          <div class="mnp-row mnp-row--wrap">
+            <label class="mnp-label" for="spanTile">Tile (VRAM)</label>
+            <select id="spanTile" class="mnp-select biref-select">
+              <option value="0" selected>0 — без разбиения</option>
+              <option value="256">256</option>
+              <option value="512">512</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button id="spanRunBtn" type="button" class="mnp-btn biref-btn">Апскейл</button>
+          <button id="spanInstall" type="button" class="mnp-btn mnp-btn--small" hidden>Установить</button>
+          <button id="spanCheckServer" type="button" class="mnp-btn mnp-btn--small">Проверить сервер</button>
+        </div>
+
+        <div id="spanProgressBox" class="biref-progress-box" hidden>
+          <div class="biref-progress-meta">
+            <span id="spanProgressStep" class="biref-progress-step">Шаг 1 из 3</span>
+            <span id="spanProgressPct" class="biref-progress-pct">0%</span>
+          </div>
+          <div class="biref-progress-track" aria-hidden="true">
+            <div id="spanProgressFill" class="biref-progress-fill"></div>
+          </div>
+          <p id="spanProgress" class="biref-progress-text" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LaMa: inpainting -->
+    <section id="screen-neural-lama" class="screen screen--scroll">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-screen="neural" aria-label="Назад">←</button>
+        <h2 class="screen-title">LaMa</h2>
+      </header>
+
+      <div class="mnp-panel biref-panel">
+        <p id="lamaServerStatus" class="biref-status">Проверка сервера…</p>
+
+        <p class="biref-hint">
+          Сохраните проект (.aep). Выберите слой с изображением и нарисуйте на нём маску (Q)
+          вокруг области, которую нужно заполнить (закрытый контур).
+          <a href="https://github.com/advimman/lama" target="_blank" rel="noopener">LaMa</a> — inpainting по маске.
+          Результаты — в папку <code>lama</code> рядом с проектом, в AE — в папку <code>LaMa</code>.
+        </p>
+
+        <div class="mnp-row mnp-row--wrap">
+          <button id="lamaRunBtn" type="button" class="mnp-btn biref-btn">Inpaint</button>
+          <button id="lamaInstall" type="button" class="mnp-btn mnp-btn--small" hidden>Установить</button>
+          <button id="lamaCheckServer" type="button" class="mnp-btn mnp-btn--small">Проверить сервер</button>
+        </div>
+
+        <div id="lamaProgressBox" class="biref-progress-box" hidden>
+          <div class="biref-progress-meta">
+            <span id="lamaProgressStep" class="biref-progress-step">Шаг 1 из 3</span>
+            <span id="lamaProgressPct" class="biref-progress-pct">0%</span>
+          </div>
+          <div class="biref-progress-track" aria-hidden="true">
+            <div id="lamaProgressFill" class="biref-progress-fill"></div>
+          </div>
+          <p id="lamaProgress" class="biref-progress-text" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="CSInterface.js"></script>
+  <script src="something.js"></script>
+  <script src="update.js"></script>
+  <script src="tirazhi.js"></script>
+  <script src="mnp.js"></script>
+  <script src="assets.js"></script>
+  <script src="neuroServer.js"></script>
+  <script src="neuralCommon.js"></script>
+  <script src="neural.js"></script>
+  <script src="rmbg.js"></script>
+  <script src="rife.js"></script>
+  <script src="realesrgan.js"></script>
+  <script src="span.js"></script>
+  <script src="lama.js"></script>
+</body>
+</html>
